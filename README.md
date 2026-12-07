@@ -1,4 +1,4 @@
-# Virtual Physics Lab Simulator
+# 🔬 CircuitSphere - Virtual Physics Lab Simulator
 
 ## Project Overview
 
