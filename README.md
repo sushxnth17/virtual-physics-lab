@@ -1,4 +1,4 @@
-# Virtual Physics Lab Simulator
+# 🔬 CircuitSphere - Virtual Physics Lab Simulator
 
 ## Project Overview
 
@@ -349,11 +349,63 @@ Students can understand:
 
 ## Technologies Used
 
-- Python (Flask) – Backend experiment computation
-- JavaScript – Interactive simulation logic
-- HTML / CSS – Experiment interface
-- Chart.js – Graph generation
-- GitHub – Version control and collaboration
+- **Backend (`backend/`)**: Python (Flask + Flask-CORS + Gunicorn) – Experiment computation REST API (deployed on Render)
+- **Frontend (`frontend/`)**: Static HTML / CSS / JavaScript + Chart.js + MathJax (deployed on Vercel)
+- **GitHub** – Version control and CI/CD integration
+
+---
+
+## Project Architecture & Deployment
+
+```text
+virtual-physics-lab/
+├── backend/                 # Flask REST API (deploy to Render)
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── Procfile
+│   ├── .env.example
+│   └── experiments/
+├── frontend/                # Static web app (deploy to Vercel)
+│   ├── index.html           # Landing page (/)
+│   ├── dashboard/index.html # Dashboard (/dashboard)
+│   ├── experiments/         # Catalog (/experiments) & 11 experiment pages (/experiments/<name>)
+│   ├── static/              # CSS, images, JS, and api-config.js
+│   ├── scripts/generate-config.js
+│   ├── package.json
+│   └── vercel.json
+└── render.yaml              # Render Blueprint configuration
+```
+
+### 1. Deploy Backend on Render
+1. Create a new **Web Service** on Render (or connect via `render.yaml` Blueprint).
+2. Set **Root Directory** to `backend`.
+3. **Build Command**: `pip install -r requirements.txt`
+4. **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+5. **Health Check Path**: `/health`
+6. **Environment Variables**:
+   - `ALLOWED_ORIGINS`: `*` (or your Vercel URL, e.g. `https://your-app.vercel.app`)
+7. Copy your Render service URL (e.g. `https://circuitsphere-backend.onrender.com`).
+
+### 2. Deploy Frontend on Vercel
+1. Import this repository in Vercel.
+2. Set **Root Directory** to `frontend`.
+3. In **Environment Variables**, add:
+   - `API_BASE_URL` = `https://circuitsphere-backend.onrender.com` (your Render backend URL)
+4. Deploy — Vercel runs `node scripts/generate-config.js` (configured in `frontend/vercel.json`) to inject `API_BASE_URL` into `static/js/api-config.js` and serves the static site with clean URLs.
+
+### 3. Local Development
+- **Backend**:
+  ```bash
+  cd backend
+  pip install -r requirements.txt
+  python app.py
+  ```
+- **Frontend** (in a second terminal):
+  ```bash
+  cd frontend
+  npm run dev
+  ```
+  On `localhost` / `127.0.0.1`, `frontend/static/js/api-config.js` automatically points API calls to `http://127.0.0.1:5000`.
 
 
 ---
