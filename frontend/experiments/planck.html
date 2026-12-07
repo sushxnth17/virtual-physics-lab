@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CircuitSphere – Virtual Physics Lab</title>
+	<meta name="description" content="CircuitSphere Virtual Physics Lab – Execute precision experiments in electromagnetic theory and component characterization.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/style.css">
+	<link rel="stylesheet" href="/static/css/glassmorphism.css">
+	
+	<script>
+		// Prevent flash of wrong theme
+		(function(){var t=localStorage.getItem('cs-theme');if(t==='light')document.documentElement.style.background='#F5F7FA';})();
+	</script>
+</head>
+<body class="">
+	<header class="site-header">
+		<div class="container header-top">
+			<div class="logo-placeholder" aria-label="VTU logo placeholder">VTU LOGO</div>
+			<div class="portal-title-wrap">
+				<p class="portal-subtitle">VIRTUAL PHYSICS LAB | CMR INSTITUTE OF TECHNOLOGY</p>
+				<h1 class="portal-title">CIRCUITSPHERE</h1>
+			</div>
+			<div class="logo-placeholder" aria-label="CMRIT logo placeholder">CMRIT LOGO</div>
+		</div>
+		<nav class="portal-nav" aria-label="Primary navigation">
+			<div class="container">
+				<ul class="nav-links">
+					<li><a href="/dashboard">Home</a></li>
+					<li><a href="/experiments">Modules</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main class="main-content container">
+		
+
+<div class="experiment-container">
+	<div class="experiment-header">
+		<p>Experiment: 9</p>
+		<h2>DETERMINATION OF PLANCK'S CONSTANT</h2>
+	</div>
+
+	<section class="experiment-section">
+		<h3><u>AIM</u></h3>
+		<p>To determine the Planck's constant using known LEDs.</p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>APPARATUS</u></h3>
+		<p>Variable power supply (0 - 10V), DC voltmeter, Different LEDs</p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>INTRODUCTION</u></h3>
+		<p>
+			Max Planck's quantum theory and Albert Einstein's theory of relativity have forced man to
+			change some of his most cherished philosophical beliefs. Max Planck in his paper published in
+			1900 announced his derivations based on his revolutionary idea that the energy emitted by a
+			resonator (black body radiator) is in discrete values or in quanta.
+		</p>
+		<p>The packet of energy is given by</p>
+		<p class="equation-line"><strong>E = h&nu; = hc / &lambda;</strong></p>
+
+		<p><strong>Where</strong></p>
+		<p>c is the velocity of light</p>
+		<p>&lambda; is the wavelength of the light emitted</p>
+		<p>h is Planck's constant</p>
+
+		<h4 class="section-subtitle"><strong>Light Emitting Diode (LED)</strong></h4>
+		<p>
+			LED is a two terminal solid-state lamp, which emits light with very low voltage and current.
+			If V is the forward voltage applied across the LED terminals that makes it emit light then the
+			energy given to the LED is given by
+		</p>
+		<p class="equation-line"><strong>E = eV</strong></p>
+		<p><strong>Where</strong> e is electronic charge</p>
+
+		<p>
+			LEDs are very high efficiency diodes and hence this entire electrical energy is converted into
+			light energy, then equating the above equations,
+		</p>
+		<p class="equation-line"><strong>eV = hc / &lambda;</strong></p>
+		<p>From which Planck's constant is given by</p>
+		<p class="equation-line"><strong>h = eV&lambda; / c</strong></p>
+
+		<h4 class="section-subtitle"><strong>LED knee voltage</strong></h4>
+		<p>
+			Knee voltage of diode is the potential applied across the pn junction, that is self-sufficient to
+			overcome barrier potential and a constant current flow is maintained through the diode.
+		</p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>CIRCUIT DIAGRAM</u></h3>
+		<div class="diagram-placeholder-box">
+			<img src ="/static/js/images/plancks_circuit.png" alt="Constant circuit diagram" class="circuit-diagram">
+		</div>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>NATURE OF GRAPH</u></h3>
+		<div class="diagram-placeholder-box">
+			<img src ="/static/js/images/plancks_graph.png" alt="Constant graph" class="circuit-diagram">
+		</div>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>FORMULA</u></h3>
+		<p class="equation-line"><strong>h = eV&lambda; / c</strong></p>
+
+		<p><strong>Where</strong></p>
+		<p>h is Planck's constant in Js</p>
+		<p>e is charge of electron in C</p>
+		<p>V is corrected knee voltage of LED in V</p>
+		<p>c is velocity of light in m/s</p>
+		<p>&lambda; is wavelength of photon in m</p>
+
+		<p><strong>Therefore, h = (e/c) X slope of graph of V v/s 1/&lambda;</strong></p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>PROCEDURE</u></h3>
+		<ol class="procedure-list">
+			<li>The circuit is rigged as shown in the circuit diagram.</li>
+			<li>The knee voltage is measured for given color LED light.</li>
+			<li>The trial is repeated for various LEDs.</li>
+			<li>Multiply the knee voltage with crest factor to get the corrected knee voltage (V).</li>
+			<li>Plot corrected knee voltage V vs 1/&lambda; and calculate the slope.</li>
+			<li>Planck's constant is calculated using the given formula.</li>
+		</ol>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>TABULAR COLUMN</u></h3>
+		<div class="table-container">
+			<table class="observation-table" id="ledTable">
+				<thead>
+					<tr>
+						<th>LED</th>
+						<th>Wavelength (A<sup>0</sup>)</th>
+						<th>Voltage Control (0 - 3V)</th>
+						<th>Record</th>
+						<th>Knee voltage (V')</th>
+						<th>Corrected Voltage (1.11V')</th>
+						<th>1/&lambda; (m<sup>-1</sup>)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr data-led-row data-color="red" data-wavelength="6500" data-threshold="1.8">
+						<td>
+							<div class="planck-led-cell">
+								<span class="planck-led planck-led-red" data-led-indicator></span>
+								<span>Red</span>
+							</div>
+						</td>
+						<td>6500</td>
+						<td>
+							<div class="planck-slider-wrap">
+								<input type="range" min="0" max="3" step="0.01" value="0" class="voltage-slider" data-voltage-slider>
+								<span class="slider-value" data-voltage-display>0.00 V</span>
+							</div>
+						</td>
+						<td><button type="button" class="btn record-btn" data-record-btn>Record</button></td>
+						<td data-knee-voltage>-</td>
+						<td data-corrected-voltage>-</td>
+						<td data-inverse-lambda>-</td>
+					</tr>
+					<tr data-led-row data-color="yellow" data-wavelength="5900" data-threshold="2.0">
+						<td>
+							<div class="planck-led-cell">
+								<span class="planck-led planck-led-yellow" data-led-indicator></span>
+								<span>Yellow</span>
+							</div>
+						</td>
+						<td>5900</td>
+						<td>
+							<div class="planck-slider-wrap">
+								<input type="range" min="0" max="3" step="0.01" value="0" class="voltage-slider" data-voltage-slider>
+								<span class="slider-value" data-voltage-display>0.00 V</span>
+							</div>
+						</td>
+						<td><button type="button" class="btn record-btn" data-record-btn>Record</button></td>
+						<td data-knee-voltage>-</td>
+						<td data-corrected-voltage>-</td>
+						<td data-inverse-lambda>-</td>
+					</tr>
+					<tr data-led-row data-color="green" data-wavelength="5300" data-threshold="2.2">
+						<td>
+							<div class="planck-led-cell">
+								<span class="planck-led planck-led-green" data-led-indicator></span>
+								<span>Green 1</span>
+							</div>
+						</td>
+						<td>5300</td>
+						<td>
+							<div class="planck-slider-wrap">
+								<input type="range" min="0" max="3" step="0.01" value="0" class="voltage-slider" data-voltage-slider>
+								<span class="slider-value" data-voltage-display>0.00 V</span>
+							</div>
+						</td>
+						<td><button type="button" class="btn record-btn" data-record-btn>Record</button></td>
+						<td data-knee-voltage>-</td>
+						<td data-corrected-voltage>-</td>
+						<td data-inverse-lambda>-</td>
+					</tr>
+					<tr data-led-row data-color="green" data-wavelength="5100" data-threshold="2.2">
+						<td>
+							<div class="planck-led-cell">
+								<span class="planck-led planck-led-green" data-led-indicator></span>
+								<span>Green 2</span>
+							</div>
+						</td>
+						<td>5100</td>
+						<td>
+							<div class="planck-slider-wrap">
+								<input type="range" min="0" max="3" step="0.01" value="0" class="voltage-slider" data-voltage-slider>
+								<span class="slider-value" data-voltage-display>0.00 V</span>
+							</div>
+						</td>
+						<td><button type="button" class="btn record-btn" data-record-btn>Record</button></td>
+						<td data-knee-voltage>-</td>
+						<td data-corrected-voltage>-</td>
+						<td data-inverse-lambda>-</td>
+					</tr>
+					<tr data-led-row data-color="blue" data-wavelength="4700" data-threshold="2.5">
+						<td>
+							<div class="planck-led-cell">
+								<span class="planck-led planck-led-blue" data-led-indicator></span>
+								<span>Blue</span>
+							</div>
+						</td>
+						<td>4700</td>
+						<td>
+							<div class="planck-slider-wrap">
+								<input type="range" min="0" max="3" step="0.01" value="0" class="voltage-slider" data-voltage-slider>
+								<span class="slider-value" data-voltage-display>0.00 V</span>
+							</div>
+						</td>
+						<td><button type="button" class="btn record-btn" data-record-btn>Record</button></td>
+						<td data-knee-voltage>-</td>
+						<td data-corrected-voltage>-</td>
+						<td data-inverse-lambda>-</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="u-mt-4 u-text-center">
+			<button type="button" id="calculateBtn" class="btn btn-primary">Calculate</button>
+			<button type="button" id="resetBtn" class="btn btn-danger">Reset</button>
+		</div>
+		<p id="recordedCount" class="u-mt-2">Recorded readings: 0</p>
+		<p id="planckError" class="u-mt-2" style="display:none; color:#b00020;"></p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>RESULT</u></h3>
+		<p>The Planck's constant is found to be <strong><span id="planckConstant">-</span></strong> Js</p>
+		<p>Slope of V vs 1/&lambda; graph: <strong><span id="slopeValue">-</span></strong></p>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>PROCESSED DATA</u></h3>
+		<div class="table-container">
+			<table class="observation-table">
+				<thead>
+					<tr>
+						<th>SL No.</th>
+						<th>Wavelength (A<sup>0</sup>)</th>
+						<th>Knee voltage (V')</th>
+						<th>Corrected Knee voltage V</th>
+						<th>1/&lambda; (m<sup>-1</sup>)</th>
+					</tr>
+				</thead>
+				<tbody id="processedDataBody"></tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="graphs-section">
+		<h3><u>GRAPH</u></h3>
+		<div class="chart-frame">
+			<canvas id="planckChart"></canvas>
+		</div>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>NOTE</u></h3>
+		<p>
+			Planck's constant determined using DC power supply is less compared to that obtained by using
+			AC source. The difference ratio is 1.16 which represents the crest factor (1.11). Hence the knee
+			voltage measured through DC meters has to be multiplied by 1.11.
+		</p>
+	</section>
+</div>
+
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+			<p style="display:flex;align-items:center;gap:0.5rem;margin:0;">
+				<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+				LABORATORY CONSOLE – ONLINE
+			</p>
+			<p style="margin:0;">Virtual Physics Lab | Engineering Physics Experiments</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: [['\\(', '\\)'], ['$', '$']],
+				displayMath: [['\\[', '\\]'], ['$$', '$$']]
+			},
+			options: {
+				skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+	<!-- Theme Toggle Button -->
+	<button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+		<span class="icon-moon">🌙</span>
+		<span class="icon-sun">☀️</span>
+	</button>
+
+	<script>
+	(function() {
+		const btn = document.getElementById('themeToggleBtn');
+		const saved = localStorage.getItem('cs-theme');
+		if (saved === 'light') {
+			document.body.classList.add('light-mode');
+		}
+		btn.addEventListener('click', function() {
+			document.body.classList.toggle('light-mode');
+			const isLight = document.body.classList.contains('light-mode');
+			localStorage.setItem('cs-theme', isLight ? 'light' : 'dark');
+		});
+	})();
+	</script>
+
+	<script src="/static/js/api-config.js"></script>
+	<script src="/static/js/experiments/planck_sim.js"></script>
+</body>
+</html>
+

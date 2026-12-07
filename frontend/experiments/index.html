@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard – Simulation Command Center</title>
+	<meta name="description" content="CircuitSphere Virtual Physics Lab – Execute precision experiments in electromagnetic theory and component characterization.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/style.css">
+	<link rel="stylesheet" href="/static/css/glassmorphism.css">
+	
+	<script>
+		// Prevent flash of wrong theme
+		(function(){var t=localStorage.getItem('cs-theme');if(t==='light')document.documentElement.style.background='#F5F7FA';})();
+	</script>
+</head>
+<body class="">
+	<header class="site-header">
+		<div class="container header-top">
+			<div class="logo-placeholder" aria-label="VTU logo placeholder">VTU LOGO</div>
+			<div class="portal-title-wrap">
+				<p class="portal-subtitle">VIRTUAL PHYSICS LAB | CMR INSTITUTE OF TECHNOLOGY</p>
+				<h1 class="portal-title">CIRCUITSPHERE</h1>
+			</div>
+			<div class="logo-placeholder" aria-label="CMRIT logo placeholder">CMRIT LOGO</div>
+		</div>
+		<nav class="portal-nav" aria-label="Primary navigation">
+			<div class="container">
+				<ul class="nav-links">
+					<li><a href="/dashboard">Home</a></li>
+					<li><a href="/experiments">Modules</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main class="main-content container">
+		
+<!-- Dashboard Overrides -->
+<style>
+    /* Hide Default Layout Elements */
+    .site-header, .site-footer {
+        display: none !important;
+    }
+
+    :root {
+        --cs-bg-rgb: 11, 15, 26;
+        --cs-surface-rgb: 18, 24, 38;
+        --cs-accent-rgb: 0, 209, 255;
+    }
+
+    body.light-mode {
+        --cs-bg-rgb: 249, 249, 255;
+        --cs-surface-rgb: 255, 255, 255;
+        --cs-accent-rgb: 20, 184, 166;
+    }
+
+    .main-content.container {
+        max-width: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        background: transparent !important;
+    }
+
+    /* Custom Navbar */
+    .hp-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 16px 0;
+        background: rgba(var(--cs-bg-rgb), 0.8);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--cs-border);
+    }
+
+    /* Hero Section */
+    .dashboard-hero {
+        padding-top: 120px;
+        padding-bottom: 60px;
+        background: radial-gradient(circle at 50% 0%, var(--cs-accent-dim) 0%, transparent 70%);
+    }
+
+    .section-title {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+    }
+
+    /* Experiment Cards */
+    .exp-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid var(--cs-border);
+        background: rgba(var(--cs-surface-rgb), 0.75);
+        backdrop-filter: blur(15px);
+    }
+    .exp-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--cs-accent);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 20px var(--cs-accent-dim);
+    }
+    .exp-card img {
+        transition: transform 0.6s ease;
+    }
+    .exp-card:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Category Badges */
+    .cat-badge {
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 0.1em;
+        font-size: 0.65rem;
+    }
+
+    /* Animations */
+    [data-aos] {
+        transition-duration: 800ms !important;
+    }
+</style>
+
+<!-- Dashboard Navbar -->
+<nav class="hp-nav">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[var(--cs-accent)] flex items-center justify-center text-white font-black shadow-[0_0_10px_var(--cs-accent)]">CS</div>
+            <span class="text-xl font-black tracking-tighter">CIRCUIT<span class="text-[var(--cs-accent)]">SPHERE</span></span>
+        </div>
+        <div class="flex items-center gap-8">
+            <a href="/" class="font-bold hover:text-[var(--cs-accent)] transition-colors text-sm">Homepage</a>
+            <div class="h-6 w-px bg-[var(--cs-border)]"></div>
+            <div class="flex items-center gap-2 text-xs font-mono opacity-60">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                VIRTUAL LAB ACTIVE
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="dashboard-content min-h-screen pb-24">
+    <!-- HERO -->
+    <header class="dashboard-hero">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div data-aos="fade-right">
+                    <h1 class="section-title text-4xl lg:text-6xl mb-4 uppercase">Virtual<br><span class="text-[var(--cs-accent)]">Physics Lab</span></h1>
+                    <p class="text-lg text-[var(--cs-text-soft)] max-w-xl">Access interactive physics experiments, perform virtual observations, and record experiment readings easily.</p>
+                </div>
+                <div class="flex gap-12 border-l border-[var(--cs-border)] pl-12" data-aos="fade-left">
+                    <div>
+                        <div class="text-3xl font-black text-[var(--cs-accent)]">Eleven</div>
+                        <div class="text-[20px] font-bold tracking-widest opacity-60">Experiments</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-[var(--cs-accent)]">Realistic</div>
+                        <div class="text-[20px] font-bold tracking-widest opacity-60">Outputs</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-[var(--cs-accent)]">Fast</div>
+                        <div class="text-[20px] font-bold tracking-widest opacity-60">Response</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODULES GRID -->
+    <main class="container mx-auto px-6 mt-16">
+        
+        <!-- Category: Electronics -->
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10" data-aos="fade-right">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--cs-border)]"></div>
+                <h3 class="text-xs font-mono font-bold tracking-[0.4em] uppercase opacity-40">Physics Experiments</h3>
+                <div class="h-px w-20 bg-[var(--cs-border)]"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <a href="/experiments/lcr" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/lcr.png" alt="LCR Resonance" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-[var(--cs-accent-dim)] text-[var(--cs-accent)] border border-[var(--cs-accent)] font-bold uppercase">Electronics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">LCR Resonance</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Inductance, Capacitance, and Resistance frequency tuning.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/diffraction" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/diffraction.png" alt="Laser Diffraction" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-[var(--cs-accent-dim)] text-[var(--cs-accent)] border border-[var(--cs-accent)] font-bold uppercase">Electronics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Laser Diffraction</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Wavelength measurement via interference patterns.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/fermi" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/fermi.png" alt="Fermi Distribution" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-[var(--cs-accent-dim)] text-[var(--cs-accent)] border border-[var(--cs-accent)] font-bold uppercase">Electronics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Fermi Distribution</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Semiconductor energy level shift analysis.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category: Photonics & Quantum -->
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10" data-aos="fade-right">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--cs-border)]"></div>
+                <h3 class="text-xs font-mono font-bold tracking-[0.4em] uppercase opacity-40">Quantum & Photonics</h3>
+                <div class="h-px w-20 bg-[var(--cs-border)]"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <a href="/experiments/planck" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/planck.png" alt="Planck's Constant" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold uppercase">Photonics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Planck's Constant</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Quantum energy measurement via LED spectra.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/photodiode" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/photodiode.png" alt="Photodiode Response" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold uppercase">Photonics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Photodiode Response</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">I-V characteristics under varying illumination.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/na_optical_fibre" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/na_optical_fibre.png" alt="Numerical Aperture" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold uppercase">Photonics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Numerical Aperture</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Light acceptance & guidance in optical fibers.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/bendingloss" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="/static/images/bendingloss.png" alt="Bending Loss" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold uppercase">Photonics</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-[var(--cs-accent)] transition-colors">Bending Loss</h4>
+                        <p class="text-sm text-[var(--cs-text-soft)] mb-6 leading-relaxed">Attenuation analysis in curved optical fibers.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-xs uppercase tracking-widest">
+                            Initialize Module
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category: Solid State -->
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10" data-aos="fade-right">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--cs-border)]"></div>
+                <h3 class="text-xs font-mono font-bold tracking-[0.4em] uppercase opacity-40">Solid State Physics</h3>
+                <div class="h-px w-20 bg-[var(--cs-border)]"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <a href="/experiments/transistor" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="/static/images/transistor.png" alt="Transistors" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase">Solid State</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-[var(--cs-accent)] transition-colors">Transistors</h4>
+                        <p class="text-[10px] text-[var(--cs-text-soft)] mb-4 leading-relaxed line-clamp-2">Input/Output characteristics of BJT.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-[10px] uppercase tracking-widest">
+                            Enter
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/dielectric" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="/static/images/dielectric.png" alt="Dielectric Const" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase">Solid State</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-[var(--cs-accent)] transition-colors">Dielectric Const</h4>
+                        <p class="text-[10px] text-[var(--cs-text-soft)] mb-4 leading-relaxed line-clamp-2">Permittivity & charge decay rates.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-[10px] uppercase tracking-widest">
+                            Enter
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/energygap" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="/static/images/energygap.png" alt="Energy Band Gap" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase">Solid State</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-[var(--cs-accent)] transition-colors">Energy Band Gap</h4>
+                        <p class="text-[10px] text-[var(--cs-text-soft)] mb-4 leading-relaxed line-clamp-2">Band gap energy in semiconductors.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-[10px] uppercase tracking-widest">
+                            Enter
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="/experiments/blackbox" class="exp-card group rounded-[2rem] overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="/static/images/blackbox.png" alt="BlackBox Unit" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[var(--cs-surface)] to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-6">
+                            <span class="cat-badge px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold uppercase">Solid State</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2 group-hover:text-[var(--cs-accent)] transition-colors">BlackBox Unit</h4>
+                        <p class="text-[10px] text-[var(--cs-text-soft)] mb-4 leading-relaxed line-clamp-2">Component identification & analysis.</p>
+                        <div class="flex items-center gap-2 text-[var(--cs-accent)] font-bold text-[10px] uppercase tracking-widest">
+                            Enter
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    // Initialize AOS
+    AOS.init({
+        once: true,
+        mirror: false
+    });
+</script>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+			<p style="display:flex;align-items:center;gap:0.5rem;margin:0;">
+				<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+				LABORATORY CONSOLE – ONLINE
+			</p>
+			<p style="margin:0;">Virtual Physics Lab | Engineering Physics Experiments</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: [['\\(', '\\)'], ['$', '$']],
+				displayMath: [['\\[', '\\]'], ['$$', '$$']]
+			},
+			options: {
+				skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+	<!-- Theme Toggle Button -->
+	<button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+		<span class="icon-moon">🌙</span>
+		<span class="icon-sun">☀️</span>
+	</button>
+
+	<script>
+	(function() {
+		const btn = document.getElementById('themeToggleBtn');
+		const saved = localStorage.getItem('cs-theme');
+		if (saved === 'light') {
+			document.body.classList.add('light-mode');
+		}
+		btn.addEventListener('click', function() {
+			document.body.classList.toggle('light-mode');
+			const isLight = document.body.classList.contains('light-mode');
+			localStorage.setItem('cs-theme', isLight ? 'light' : 'dark');
+		});
+	})();
+	</script>
+
+	<script src="/static/js/api-config.js"></script>
+	
+</body>
+</html>
+

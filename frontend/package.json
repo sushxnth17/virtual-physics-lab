@@ -1,0 +1,10 @@
+{
+  "name": "circuitsphere-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static frontend for CircuitSphere Virtual Physics Lab (Vercel)",
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "dev": "npx --yes serve -l 3000 ."
+  }
+}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CircuitSphere – Virtual Physics Lab</title>
+	<meta name="description" content="CircuitSphere Virtual Physics Lab – Execute precision experiments in electromagnetic theory and component characterization.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/static/css/style.css">
+	<link rel="stylesheet" href="/static/css/glassmorphism.css">
+	
+	<script>
+		// Prevent flash of wrong theme
+		(function(){var t=localStorage.getItem('cs-theme');if(t==='light')document.documentElement.style.background='#F5F7FA';})();
+	</script>
+</head>
+<body class="">
+	<header class="site-header">
+		<div class="container header-top">
+			<div class="logo-placeholder" aria-label="VTU logo placeholder">VTU LOGO</div>
+			<div class="portal-title-wrap">
+				<p class="portal-subtitle">VIRTUAL PHYSICS LAB | CMR INSTITUTE OF TECHNOLOGY</p>
+				<h1 class="portal-title">CIRCUITSPHERE</h1>
+			</div>
+			<div class="logo-placeholder" aria-label="CMRIT logo placeholder">CMRIT LOGO</div>
+		</div>
+		<nav class="portal-nav" aria-label="Primary navigation">
+			<div class="container">
+				<ul class="nav-links">
+					<li><a href="/dashboard">Home</a></li>
+					<li><a href="/experiments">Modules</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main class="main-content container">
+		
+<div class="experiment-container">
+	
+	<!-- EXPERIMENT TITLE -->
+	<div class="experiment-header">
+		<p>Experiment: 5</p>
+		<h2>DIFFRACTION GRATING</h2>
+	</div>
+
+	<!-- AIM SECTION -->
+	<section class="experiment-section">
+		<h3><u>AIM</u></h3>
+		<p>To determine the wavelength of the Laser light using diffraction grating.</p>
+	</section>
+
+	<!-- APPARATUS SECTION -->
+	<section class="experiment-section">
+		<h3><u>APPARATUS</u></h3>
+		<p>Diffraction Grating, meter scale, Diode laser</p>
+	</section>
+
+	<!-- INTRODUCTION SECTION -->
+	<section class="experiment-section">
+		<h3><u>INTRODUCTION</u></h3>
+		<p>Diffraction is the bending of light waves after they pass through narrow openings (or around the small obstacles). The diffraction of light wave is possible only when the size of the obstacle is of the order of wavelength of incident light. The diffraction pattern consists of variation in intensity of the image being formed.</p>
+		
+		<p>Laser stands for "light amplification by stimulated emission of radiation". Laser is a special type of light source, which emits a light of high monochromaticity, high directionality, high coherence and high intensity. The emission of laser beam is mainly due to process called stimulated emission. To diffract the laser light, diffraction gratings are used. A diffraction grating is an optically plane glass plate on which a number of equidistant parallel lines are ruled.</p>
+		
+		<p>When a parallel beam of laser light falls normally on the grating, it diffracts at every slit and interference between these waves gives rise to diffraction pattern with central maxima. I order and II order diffraction as shown in figure.</p>
+	</section>
+
+	<!-- RAY DIAGRAM SECTION -->
+	<section class="experiment-section">
+		<h3><u>RAY DIAGRAM</u></h3>
+		<div class="ray-diagram-container lab-figure-box">
+			<img src="/static/js/images/diffraction.png" alt="Lab Manual Ray Diagram - Diffraction Grating Setup" class="lab-figure-image lab-figure-image-sm">
+			<p class="lab-caption">
+				<strong>Figure:</strong> Diffraction pattern showing central maximum and higher orders (Manual Observation)
+			</p>
+		</div>
+	</section>
+
+	<section class="experiment-section">
+		<h3><u>EXPERIMENTAL SETUP</u></h3>
+
+		<div class="lab-figure-box">
+
+			<img 
+			src="/static/js/images/diffraction_setup.png"
+			alt="Diffraction Grating Experimental Setup"
+			class="lab-figure-image lab-figure-image-md">
+
+			<p class="lab-caption">
+			<strong>Figure:</strong> Experimental setup showing laser source, diffraction grating and screen.
+			</p>
+
+		</div>
+	</section>
+
+	<!-- FORMULAE SECTION -->
+	<section class="experiment-section">
+		<h3><u>FORMULAE</u></h3>
+		<div class="formulae-list">
+			<p><strong>1. λ = d sin θ<sub>m</sub> / m</strong></p>
+			<p><strong>2. d = 1 / N</strong></p>
+			<p><strong>3. θ = tan⁻¹(x<sub>m</sub> / S)</strong></p>
+		</div>
+		
+		<div class="formulae-definitions">
+			<p><strong>Where:</strong></p>
+			<ul>
+				<li><strong>m</strong> is the order of the diffraction</li>
+				<li><strong>λ</strong> is the wavelength of the laser in m</li>
+				<li><strong>d</strong> is the grating constant in m</li>
+				<li><strong>θ</strong> is the angle of diffraction in degree</li>
+				<li><strong>N</strong> is the number of lines per unit length of the grating in m⁻¹</li>
+				<li><strong>x<sub>m</sub></strong> is the distance between the central maxima and the m<sup>th</sup> order in m</li>
+				<li><strong>S</strong> is the distance between the grating and the screen in m</li>
+			</ul>
+		</div>
+	</section>
+
+	<div class="simulation-wrap">
+    	<h3>Interactive Setup Simulation</h3>
+		<div class="control-strip laser-control">
+			<label for="laserSelector"><strong>Laser Color / Wavelength: </strong></label>
+			<select id="laserSelector" aria-label="Laser Color / Wavelength">
+				<option value="red" selected>Red (650 nm)</option>
+				<option value="green">Green (532 nm)</option>
+				<option value="blue">Blue (450 nm)</option>
+				<option value="violet">Violet (405 nm)</option>
+			</select>
+		</div>
+	    		<canvas id="simulationCanvas" width="900" height="400"></canvas>
+	</div>
+
+	<!-- Screen Distance Control -->
+	<div class="control-strip">
+		<label><strong>Screen Distance S (m): </strong></label>
+		<input type="range" id="screenSlider" min="0.5" max="2.0" step="0.05" value="1.0">
+		<span id="screenValue">1.00</span> m
+	</div>
+
+	<!-- Measurement Tool Display -->
+	<div class="measure-panel">
+		<p class="measure-text">
+			<strong>📏 Measurement Tool</strong> - Click on any diffraction spot to measure x<sub>m</sub>
+		</p>
+		<p id="selectedOrderDisplay" class="measure-selected-order">
+			Click on a diffraction spot to measure
+		</p>
+		<p id="xmDisplay" class="measure-xm-value">
+		</p>
+	</div>
+
+	<!-- Reset Experiment Button -->
+	<div class="action-row">
+		<button id="resetExperimentBtn" class="btn btn-danger">
+			Reset Experiment
+		</button>
+	</div>
+
+	<!-- TABULAR COLUMN SECTION -->
+	<section class="experiment-section">
+		<h3><u>TABULAR COLUMN</u></h3>
+		<p><strong>1 inch = 2.54 cm = 0.0254 m</strong></p>
+		<p><strong>d = 1/N = 0.0254 / 500 = <span id="grating-constant"></span></strong></p>
+		
+		<div class="table-container">
+			<table class="observation-table diffraction-table">
+				<thead>
+					<tr>
+						<th colspan="6">
+    						<strong>
+							500 LPI grating,
+							S = <input type="number" step="0.1" id="screen-distance" class="input-compact"> cm
+    						</strong>
+						</th>
+					</tr>
+					<tr>
+						<th>Order<br>m</th>
+						<th>2x<sub>m</sub><br>(cm)</th>
+						<th>x<sub>m</sub><br>(cm)</th>
+						<th>θ<sub>m</sub> = tan⁻¹(x<sub>m</sub>/S)<br>(degree)</th>
+						<th>sin θ<sub>m</sub></th>
+						<th>λ = d sin θ<sub>m</sub> / m<br>(nm)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>1</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="1">
+    					</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="2">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>3</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="3">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>4</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="4">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>5</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="5">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>6</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="6">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>7</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="7">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+					<tr>
+						<td>8</td>
+						<td>
+							<input type="number" step="0.01" class="two-xm-input input-compact" data-order="8">
+						</td>
+						<td class="xm-value"></td>
+						<td class="theta-value"></td>
+						<td class="sin-theta-value"></td>
+						<td class="lambda-value"></td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+						<td colspan="6">
+							Average λ = <span id="average-wavelength"></span> nm
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+			<div class="u-mt-4 u-text-center">
+    			<button id="compute-btn" class="btn btn-primary">
+        			Calculate Wavelength
+    			</button>
+			</div>
+
+			<div class="u-mt-6">
+    			<h3>Graph: sinθ vs Order (m)</h3>
+
+	    		<div class="chart-frame">
+	        		<canvas id="diffractionChart"></canvas>
+    			</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- PROCEDURE SECTION -->
+	<section class="experiment-section">
+		<h3><u>PROCEDURE</u></h3>
+		<ol class="procedure-list">
+			<li>Arrange the experimental set up as shown in the figure, such that the laser source, 500LPI grating and screen are in the same line.</li>
+			
+			<li>The diffraction pattern of laser light is observed on the screen. Equally spaced light spots are observed. The total numbers of spots are counted. A central bright ray and consecutive dots of higher order (which will be of lesser intensity) are observed on the screen.</li>
+			
+			<li>Set the distance between the plane of grating and the screen (S) as 100 cm. For this particular distance, mark the center of the spots of the diffraction pattern on the screen using a pencil. The distances between consecutive order of diffraction is measured using a scale and tabulated in table.</li>
+			
+			<li>The distance between the two first orders diffraction spots are measured, 2x₁ cm. Similarly the distance between the second order diffraction spots are measured and recorded in Table. 2x₂ cm. This is continued up to 8ᵗʰ order, 2x₈ cm.</li>
+			
+			<li>The angles of diffraction for all orders can be calculated using the formula θ<sub>m</sub> = tan⁻¹(x<sub>m</sub>/S), and the respective wavelengths are calculated using a formula λ = d sin θ<sub>m</sub>/m, and the average value of wave length is calculated.</li>
+		</ol>
+	</section>
+
+	<!-- RESULT SECTION -->
+	<section class="experiment-section">
+		<h3><u>RESULT</u></h3>
+		<p>The wavelength of the selected <span id="selected-laser-color">Red</span> laser source is <span id="final-wavelength" class="result-blank"></span> nm</p>
+	</section>
+
+	<div class="note-box">
+		<strong>Note:</strong> Due to experimental errors and measurement uncertainty, the calculated wavelength may vary slightly.
+		<span id="wavelengthNoteText">Typical acceptable range for Red laser: <strong>630 nm &ndash; 680 nm</strong></span>.
+	</div>
+
+	<div class="note-box">
+		<strong>Note:</strong> Changing the screen distance (S) affects the spacing between diffraction spots on the screen.
+		However, the calculated wavelength of the laser remains the same because the diffraction angle &theta; depends on the ratio x<sub>m</sub>/S.
+		If both x<sub>m</sub> and S increase proportionally, the angle &theta; remains constant, so the wavelength does not change.
+	</div>
+
+</div>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+			<p style="display:flex;align-items:center;gap:0.5rem;margin:0;">
+				<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+				LABORATORY CONSOLE – ONLINE
+			</p>
+			<p style="margin:0;">Virtual Physics Lab | Engineering Physics Experiments</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script>
+		window.MathJax = {
+			tex: {
+				inlineMath: [['\\(', '\\)'], ['$', '$']],
+				displayMath: [['\\[', '\\]'], ['$$', '$$']]
+			},
+			options: {
+				skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+			}
+		};
+	</script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+	<!-- Theme Toggle Button -->
+	<button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+		<span class="icon-moon">🌙</span>
+		<span class="icon-sun">☀️</span>
+	</button>
+
+	<script>
+	(function() {
+		const btn = document.getElementById('themeToggleBtn');
+		const saved = localStorage.getItem('cs-theme');
+		if (saved === 'light') {
+			document.body.classList.add('light-mode');
+		}
+		btn.addEventListener('click', function() {
+			document.body.classList.toggle('light-mode');
+			const isLight = document.body.classList.contains('light-mode');
+			localStorage.setItem('cs-theme', isLight ? 'light' : 'dark');
+		});
+	})();
+	</script>
+
+	<script src="/static/js/api-config.js"></script>
+	<script src="/static/js/diffraction.js"></script>
+<script src="/static/js/experiments/diffraction_sim.js"></script>
+</body>
+</html>
+
